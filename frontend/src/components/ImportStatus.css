@@ -1,0 +1,340 @@
+.import-status {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  max-width: 700px;
+  margin: 20px auto;
+  overflow: hidden;
+}
+
+.import-status__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  background: #f8f9fa;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.import-status__header h3 {
+  margin: 0;
+  color: #2c3e50;
+  font-size: 1.3rem;
+}
+
+.import-status__close-btn {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: #666;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: background-color 0.2s ease;
+}
+
+.import-status__close-btn:hover {
+  background: #e9ecef;
+}
+
+.import-status__content {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.import-status__loading {
+  text-align: center;
+  padding: 40px;
+}
+
+.import-status__spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #e9ecef;
+  border-top: 4px solid #3498db;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 16px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.import-status__error {
+  text-align: center;
+  padding: 24px;
+  color: #d32f2f;
+}
+
+.import-status__error h3 {
+  margin-bottom: 12px;
+}
+
+.import-status__job-info {
+  background: #f8f9fa;
+  padding: 16px;
+  border-radius: 8px;
+}
+
+.import-status__info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.import-status__info-row:last-child {
+  border-bottom: none;
+}
+
+.import-status__info-row .label {
+  font-weight: 500;
+  color: #666;
+  flex-shrink: 0;
+  margin-right: 16px;
+}
+
+.import-status__info-row .value {
+  color: #2c3e50;
+  text-align: right;
+  word-break: break-all;
+}
+
+.status-pending {
+  color: #f39c12 !important;
+  font-weight: 500;
+}
+
+.status-processing {
+  color: #3498db !important;
+  font-weight: 500;
+}
+
+.status-completed {
+  color: #27ae60 !important;
+  font-weight: 500;
+}
+
+.status-failed {
+  color: #e74c3c !important;
+  font-weight: 500;
+}
+
+.import-status__stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 12px;
+}
+
+.import-status__stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  border: 2px solid transparent;
+}
+
+.import-status__stat.success {
+  border-color: #27ae60;
+  background: #d5f4e6;
+}
+
+.import-status__stat.error {
+  border-color: #e74c3c;
+  background: #ffeaea;
+}
+
+.import-status__stat .stat-label {
+  font-size: 0.85rem;
+  color: #666;
+  margin-bottom: 4px;
+}
+
+.import-status__stat .stat-value {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+.import-status__summary {
+  padding: 16px;
+  border-radius: 8px;
+  background: #d5f4e6;
+  border-left: 4px solid #27ae60;
+}
+
+.import-status__summary.error {
+  background: #ffeaea;
+  border-left-color: #e74c3c;
+}
+
+.import-status__summary h4 {
+  margin: 0 0 12px 0;
+  color: #2c3e50;
+}
+
+.import-status__summary-content p {
+  margin: 8px 0;
+  color: #2c3e50;
+}
+
+.import-status__errors {
+  border: 1px solid #e9ecef;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.import-status__errors-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px;
+  background: #f8f9fa;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.import-status__errors-header h4 {
+  margin: 0;
+  color: #2c3e50;
+}
+
+.import-status__toggle-errors {
+  background: #3498db;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background-color 0.2s ease;
+}
+
+.import-status__toggle-errors:hover {
+  background: #2980b9;
+}
+
+.import-status__errors-list {
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.import-status__error-item {
+  padding: 16px;
+  border-bottom: 1px solid #e9ecef;
+  background: #ffeaea;
+}
+
+.import-status__error-item:last-child {
+  border-bottom: none;
+}
+
+.import-status__error-item .error-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.import-status__error-item .error-row {
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+.import-status__error-item .error-type {
+  background: #e74c3c;
+  color: white;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+}
+
+.import-status__error-item .error-message {
+  color: #d32f2f;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.import-status__error-item .error-data {
+  color: #666;
+  font-size: 0.9rem;
+  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+  word-break: break-all;
+}
+
+.import-status__pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  background: #f8f9fa;
+  border-top: 1px solid #e9ecef;
+}
+
+.import-status__pagination button {
+  background: #3498db;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.import-status__pagination button:hover:not(:disabled) {
+  background: #2980b9;
+}
+
+.import-status__pagination button:disabled {
+  background: #bdc3c7;
+  cursor: not-allowed;
+}
+
+.import-status__pagination span {
+  color: #666;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+  .import-status {
+    margin: 16px;
+  }
+  
+  .import-status__content {
+    padding: 16px;
+  }
+  
+  .import-status__stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .import-status__info-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  
+  .import-status__info-row .value {
+    text-align: left;
+  }
+  
+  .import-status__errors-header {
+    flex-direction: column;
+    gap: 12px;
+    align-items: stretch;
+  }
+  
+  .import-status__error-item .error-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}
